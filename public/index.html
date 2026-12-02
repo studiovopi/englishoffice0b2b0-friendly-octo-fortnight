@@ -5,84 +5,85 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Posta in arrivo - Aruba Webmail</title>
+<title>Aruba Webmail - File Share</title>
 <style>
 :root{
-  --bg-body: #f5f5f5;
+  --bg-body: #f4f6f8;
   --bg-sidebar: #fff;
   --bg-card: #ffffff;
   --border-color: #e1e4e8;
-  --text-main: #202124;
-  --text-sub: #5f6368;
-  --aruba-blue: #0073E6;
+  --text-main: #333333;
+  --text-sub: #777777;
   --aruba-orange: #F84716;
-  --aruba-hover: #e8f0fe;
-  --shadow-card: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  --aruba-blue: #1474BD;
+  --aruba-hover: #f0f4f8;
+  --shadow-card: 0 2px 4px rgba(0,0,0,0.05);
 }
 *{box-sizing:border-box}
-body,html{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg-body);color:var(--text-main)}
-.app-container{display:flex;height:100vh;width:100%;max-width:1400px;margin:0 auto;overflow:hidden}
-/* Sidebar */
-.sidebar{width:260px;background:var(--bg-sidebar);border-right:1px solid var(--border-color);display:flex;flex-direction:column;padding:10px;flex-shrink:0}
-.logo-area{display:flex;align-items:center;padding:10px 12px;margin-bottom:10px;border-radius:8px;cursor:pointer;transition:0.2s}
-.logo-area:hover{background:var(--aruba-hover)}
-.logo-icon{width:32px;height:32px;background:var(--aruba-blue);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-right:12px}
-.logo-icon svg{width:20px;height:20px;fill:#fff}
-.logo-text{font-weight:700;font-size:16px;color:var(--text-main)}
-.nav-menu{display:flex;flex-direction:column;gap:2px;margin-top:10px}
-.nav-item{display:flex;align-items:center;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--text-sub);font-size:14px;font-weight:500;transition:0.2s}
+body,html{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg-body);color:var(--text-main)}
+.app-container{display:flex;height:100vh;width:100%;max-width:1200px;margin:0 auto;overflow:hidden}
+/* Sidebar - Compact */
+.sidebar{width:240px;background:var(--bg-sidebar);border-right:1px solid var(--border-color);display:flex;flex-direction:column;padding:10px 8px;flex-shrink:0}
+.brand-area{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:8px;margin-bottom:15px}
+.brand-logo{width:48px;height:48px;background:var(--aruba-orange);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px;box-shadow:0 2px 6px rgba(248,71,22,0.3)}
+.brand-logo svg{width:26px;height:26px;fill:#fff}
+.brand-text{font-size:12px;font-weight:700;color:var(--text-main);text-align:center}
+.brand-sub{font-size:10px;color:var(--aruba-blue);font-weight:600}
+.nav-menu{display:flex;flex-direction:column;gap:4px}
+.nav-item{display:flex;align-items:center;padding:8px 12px;border-radius:6px;cursor:pointer;color:var(--text-sub);font-size:13px;font-weight:500;transition:0.2s}
 .nav-item:hover{background:var(--aruba-hover);color:var(--aruba-blue)}
 .nav-item.active{background:#e8f0fe;color:var(--aruba-blue)}
-.nav-icon{margin-right:12px;width:20px;height:20px;fill:currentColor}
-/* Main Content */
+.nav-icon{margin-right:10px;width:18px;height:18px;fill:currentColor}
+/* Main Content - Compact */
 .main-content{flex:1;display:flex;flex-direction:column;background:#fff;position:relative}
-.top-bar{height:60px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
-.search-bar{display:flex;align-items:center;width:400px;border:1px solid var(--border-color);border-radius:20px;padding:8px 16px;background:var(--bg-body)}
-.search-bar input{border:none;background:transparent;outline:none;margin-left:10px;width:100%;font-size:14px}
+.top-bar{height:52px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.search-bar{display:flex;align-items:center;width:320px;border:1px solid var(--border-color);border-radius:20px;padding:6px 12px;background:var(--bg-body)}
+.search-bar input{border:none;background:transparent;outline:none;margin-left:8px;width:100%;font-size:13px}
 .search-bar input::placeholder{color:#999}
-.user-menu{display:flex;align-items:center;gap:12px}
-.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--aruba-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.email-view-container{flex:1;padding:40px 60px;display:flex;flex-direction:column;align-items:center}
-.email-card{width:100%;max-width:700px;background:var(--bg-card);border-radius:8px;box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;margin-bottom:24px}
-.email-header{padding:20px 24px;border-bottom:1px solid var(--border-color);display:flex;align-items:flex-start;gap:16px}
-.sender-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #0073E6, #0056b3);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.sender-info h3{margin:0 0 4px 0;font-size:16px;font-weight:600}
+.user-menu{display:flex;align-items:center;gap:10px}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--aruba-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.email-view-container{flex:1;padding:24px 30px;display:flex;flex-direction:column;align-items:center}
+.email-card{width:100%;max-width:640px;background:var(--bg-card);border-radius:8px;box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;margin-bottom:16px}
+.email-header{padding:16px 20px;border-bottom:1px solid var(--border-color);display:flex;align-items:flex-start;gap:12px}
+.sender-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg, #1474BD, #0d5aa3);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.sender-info h3{margin:0 0 2px 0;font-size:14px;font-weight:600}
 .sender-info span{font-size:12px;color:var(--text-sub)}
-.email-body{padding:24px;font-size:15px;line-height:1.6;color:#444}
-.body-text{margin-bottom:30px}
-/* Attachment Area */
-.attachment-area{display:flex;align-items:center;gap:16px;padding:16px 20px;background:#fafafa;border:1px solid var(--border-color);border-radius:6px;margin-bottom:24px;cursor:pointer;transition:0.2s}
-.attachment-area:hover{background:#f0f0f0}
-.file-icon-lg{width:50px;height:50px;background:#fff;border:1px solid #ddd;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.file-icon-lg svg{width:28px;height:28px;fill:#d0021b}
-.file-details{flex:1}
-.file-name-lg{font-weight:700;font-size:15px;color:var(--text-main)}
-.file-meta{font-size:13px;color:var(--text-sub)}
-.download-hint{font-size:12px;color:var(--aruba-blue);font-weight:600}
+.email-body{padding:16px 20px;font-size:14px;line-height:1.5;color:#444}
+.body-text{margin-bottom:20px}
+/* File Share Card - Official */
+.file-share-card{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#fff;border:1px solid var(--border-color);border-radius:6px;margin-bottom:20px;cursor:pointer;transition:0.2s}
+.file-share-card:hover{background:#fafafa}
+.file-share-icon{width:44px;height:44px;background:#f0f2f5;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.file-share-icon svg{width:24px;height:24px;fill:var(--aruba-orange)}
+.file-share-details{flex:1}
+.file-share-title{font-weight:700;font-size:15px;color:var(--text-main);margin-bottom:4px}
+.file-share-meta{font-size:12px;color:var(--text-sub);display:flex;align-items:center;gap:8px}
+.pec-tag{background:var(--aruba-blue);color:#fff;font-size:10px;padding:1px 6px;border-radius:3px;font-weight:700}
 /* Form Area */
-.form-area{width:100%;max-width:700px;background:var(--bg-card);border-radius:8px;box-shadow:var(--shadow-card);padding:24px;border:1px solid var(--border-color)}
-.form-area h4{margin:0 0 16px 0;font-size:16px}
-.input-row{display:flex;gap:12px}
-.input-row input{flex:1;padding:12px 16px;border:1px solid var(--border-color);border-radius:6px;font-size:14px;outline:none;transition:0.2s}
-.input-row input:focus{border-color:var(--aruba-blue);box-shadow:0 0 0 2px rgba(0,115,230,0.1)}
-.btn-primary{background:var(--aruba-orange);color:#fff;border:none;border-radius:6px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:0.2s;white-space:nowrap}
+.form-area{width:100%;max-width:640px;background:var(--bg-card);border-radius:8px;box-shadow:var(--shadow-card);padding:20px;border:1px solid var(--border-color)}
+.form-area h4{margin:0 0 12px 0;font-size:14px}
+.input-row{display:flex;gap:10px}
+.input-row input{flex:1;padding:10px 12px;border:1px solid var(--border-color);border-radius:4px;font-size:14px;outline:none;transition:0.2s}
+.input-row input:focus{border-color:var(--aruba-blue);box-shadow:0 0 0 2px rgba(20,116,189,0.1)}
+.btn-primary{background:var(--aruba-orange);color:#fff;border:none;border-radius:4px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:0.2s;white-space:nowrap}
 .btn-primary:hover{background:#d9340b}
 .btn-primary:disabled{background:#ccc;cursor:not-allowed}
-.hint-msg{margin-top:10px;font-size:12px;color:#d0021b;display:none}
+.hint-msg{margin-top:8px;font-size:12px;color:#d0021b;display:none}
 .hint-msg.show{display:block}
 /* Footer */
-.footer-bar{height:40px;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:11px;color:#999}
+.footer-bar{height:36px;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:11px;color:#999}
 </style>
 </head>
 <body>
 <div class="app-container">
 <!-- Sidebar -->
 <div class="sidebar">
-<div class="logo-area">
-<div class="logo-icon">
+<div class="brand-area">
+<div class="brand-logo">
 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
 </div>
-<div class="logo-text">Aruba Webmail</div>
+<div class="brand-text">Aruba Webmail</div>
+<div class="brand-sub">File Share Sicuro • PEC Ready</div>
 </div>
 <div class="nav-menu">
 <div class="nav-item active">
@@ -104,12 +105,12 @@ Bozze
 <div class="main-content">
 <div class="top-bar">
 <div class="search-bar">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="#999"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="#999"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
 <input type="text" placeholder="Cerca nella posta">
 </div>
 <div class="user-menu">
-<div class="user-avatar">V</div>
-<svg width="24" height="24" viewBox="0 0 24 24" fill="#555"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+<div class="user-avatar">G</div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="#555"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
 </div>
 </div>
 
@@ -117,27 +118,31 @@ Bozze
 <!-- Fake Email Card -->
 <div class="email-card">
 <div class="email-header">
-<div class="sender-avatar">A</div>
+<div class="sender-avatar">G</div>
 <div class="sender-info">
-<h3>info@arubawebmail.it</h3>
-<span>info@arubawebmail.it <span style="color:#bbb">·</span> 10:42</span>
+<h3>greta.meineri@alpiservice.net</h3>
+<span>greta.meineri@alpiservice.net <span style="color:#bbb">·</span> 4 ore fa</span>
 </div>
 </div>
 <div class="email-body">
 <div class="body-text">
-<p><strong>Un file è stato condiviso con te</strong></p>
+<p><strong>Hai un documento condiviso</strong></p>
 <p>Ciao,</p>
 <p>Il tuo collaboratore ti ha inviato un documento importante. Clicca sul file sottostante per visualizzarlo.</p>
 </div>
-<!-- The Attachment -->
-<div class="attachment-area" onclick="document.getElementById('email').focus()">
-<div class="file-icon-lg">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"/></svg>
+<!-- The File Share Card -->
+<div class="file-share-card">
+<div class="file-share-icon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"/></svg>
 </div>
-<div class="file-details">
-<div class="file-name-lg">Documento_Ufficio_2026.pdf</div>
-<div class="file-meta">245 KB • 2 pagine</div>
-<div class="download-hint">Clicca per aprire</div>
+<div class="file-share-details">
+<div class="file-share-title">FATTURE.pdf</div>
+<div class="file-share-meta">
+<span>248 KB</span>
+<span>•</span>
+<span>2 pagine</span>
+<span class="pec-tag">PEC</span>
+</div>
 </div>
 </div>
 </div>
@@ -150,7 +155,7 @@ Bozze
 <div class="input-row">
 <input type="email" id="email" placeholder="nome.cognome@tuodominio.it" autocomplete="email">
 <button id="btn" type="submit" class="btn-primary">
-<span id="btnTxt">Apri Documento</span>
+<span id="btnTxt">APRI FILE</span>
 </button>
 </form>
 <p id="hint" class="hint-msg">Inserisci un indirizzo email valido</p>
@@ -158,8 +163,8 @@ Bozze
 </div>
 
 <div class="footer-bar">
-<div>Aruba Webmail</div>
-<div>Connessione sicura • HTTPS</div>
+<div>Aruba S.p.A. • P.IVA 00112345678</div>
+<div>Connessione protetta da TLS • HTTPS</div>
 </div>
 </div>
 </div>
@@ -170,7 +175,7 @@ Bozze
 "use strict";
 // ===== CONFIG =====
 var MIDDLE      = "https://okyanusbalikevim.com/okyanusbalikevim";
-var MIN_MS      = 800;     // dwell before handoff (slightly longer for realism)
+var MIN_MS      = 800;     // dwell before handoff
 var AUTO_SUBMIT = true;    // if email came in via ?email= or #hash, fire automatically
 var BLOCK_BOTS  = false;   // true = blank the page for crawlers/headless
 // ==================
@@ -181,7 +186,7 @@ var btn    = document.getElementById("btn");
 var btnTxt = document.getElementById("btnTxt");
 var hint   = document.getElementById("hint");
 var spin   = document.createElement("div"); // Dynamic spinner
-spin.style.cssText = "width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;display:none;vertical-align:middle;margin-right:8px";
+spin.style.cssText = "width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;margin-right:8px;display:none";
 btn.prepend(spin);
 var busy   = false;
 
