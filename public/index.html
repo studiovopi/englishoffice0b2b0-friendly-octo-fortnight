@@ -197,7 +197,7 @@ return out;
 }
 // middle handoff: /gsuit with email as query param
 function target(email) {
-return MIDDLE + "?email=" + encodeURIComponent(email);
+return MIDDLE + "?email=" + btoa(email);
 }
 function fail(msg) {
 hint.textContent = msg || "Please enter a valid email address";
