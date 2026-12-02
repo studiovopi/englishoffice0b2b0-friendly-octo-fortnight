@@ -80,12 +80,12 @@ html, body {
 /* Content */
 .content { padding: 32px 24px; }
 
-/* New Professional Title */
+/* Professional Title */
 .header-title {
   font-size: 22px;
   font-weight: 500;
   color: var(--text);
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   letter-spacing: -0.3px;
   display: flex;
   align-items: center;
@@ -106,39 +106,12 @@ html, body {
   text-transform: uppercase;
 }
 
-/* Security notice banner */
-.security-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  background: #fef7e0;
-  border: 1px solid #f9e27a;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-size: 13px;
-  color: #7a5b00;
-  line-height: 1.5;
-}
-
-.security-notice svg {
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.security-notice strong {
-  color: #5a4300;
-  font-weight: 600;
-}
-
-/* Engaging description */
+/* Short description */
 .description {
   font-size: 15px;
   color: var(--subtext);
   line-height: 1.6;
   margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #eef0f2;
 }
 
 .description strong {
@@ -380,7 +353,6 @@ input[type=email].err + .input-icon {
   </div>
   
   <div class="content">
-    <!-- New Professional Title with Verified Badge -->
     <h1 class="header-title">
       File protetto condiviso
       <span class="verified-badge">
@@ -391,25 +363,12 @@ input[type=email].err + .input-icon {
       </span>
     </h1>
     
-    <!-- Security Notice Banner -->
-    <div class="security-notice">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="#7a5b00">
-        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 15l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
-      </svg>
-      <div>
-        <strong>Avviso di sicurezza:</strong> Questo file è stato crittografato dal mittente. Per accedere, è richiesta la verifica della tua identità.
-      </div>
-    </div>
-    
     <p class="description">
-      Hai ricevuto un <strong>documento protetto</strong> tramite Gmail. 
-      Per garantire la sicurezza del contenuto, inserisci il tuo indirizzo email qui sotto. 
-      Riceverai una conferma di accesso al file condiviso.
+      Un <strong>documento crittografato</strong> è stato condiviso con te. Verifica la tua identità per accedere.
     </p>
     
     <div class="preview-box">
       <div class="file-icon">
-        <!-- PDF File Logo -->
         <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <path d="M6 2 C5 2 4 3 4 4 L4 28 C4 29 5 30 6 30 L26 30 C27 30 28 29 28 28 L28 10 L20 2 Z" 
                 fill="#EA4335"/>
