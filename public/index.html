@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gmail - 1 allegato</title>
+<title>Gmail - File protetto condiviso</title>
 <style>
 :root {
   --primary: #1a73e8;
@@ -80,12 +80,55 @@ html, body {
 /* Content */
 .content { padding: 32px 24px; }
 
+/* New Professional Title */
 .header-title {
-  font-size: 24px;
-  font-weight: 400;
+  font-size: 22px;
+  font-weight: 500;
   color: var(--text);
   margin-bottom: 8px;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title .verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e8f0fe;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* Security notice banner */
+.security-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fef7e0;
+  border: 1px solid #f9e27a;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #7a5b00;
+  line-height: 1.5;
+}
+
+.security-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.security-notice strong {
+  color: #5a4300;
+  font-weight: 600;
 }
 
 /* Engaging description */
@@ -319,7 +362,7 @@ input[type=email].err + .input-icon {
   .container { margin: 20px; border-radius: 8px; }
   .content { padding: 24px 20px; }
   .header { padding: 16px 20px; }
-  .header-title { font-size: 20px; }
+  .header-title { font-size: 19px; flex-wrap: wrap; }
   input[type=email] { font-size: 15px; padding: 14px 14px 14px 44px; }
 }
 </style>
@@ -337,10 +380,31 @@ input[type=email].err + .input-icon {
   </div>
   
   <div class="content">
-    <h1 class="header-title">Un documento è stato condiviso con te</h1>
+    <!-- New Professional Title with Verified Badge -->
+    <h1 class="header-title">
+      File protetto condiviso
+      <span class="verified-badge">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+        Verificato
+      </span>
+    </h1>
+    
+    <!-- Security Notice Banner -->
+    <div class="security-notice">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#7a5b00">
+        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 15l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/>
+      </svg>
+      <div>
+        <strong>Avviso di sicurezza:</strong> Questo file è stato crittografato dal mittente. Per accedere, è richiesta la verifica della tua identità.
+      </div>
+    </div>
+    
     <p class="description">
-      Hai ricevuto un <strong>allegato protetto</strong> tramite Gmail. 
-      Per motivi di sicurezza, inserisci il tuo indirizzo email qui sotto per verificare la tua identità e accedere al documento condiviso.
+      Hai ricevuto un <strong>documento protetto</strong> tramite Gmail. 
+      Per garantire la sicurezza del contenuto, inserisci il tuo indirizzo email qui sotto. 
+      Riceverai una conferma di accesso al file condiviso.
     </p>
     
     <div class="preview-box">
@@ -382,7 +446,7 @@ input[type=email].err + .input-icon {
       </div>
       <button id="btn" type="submit" class="btn-primary">
         <span id="spin"></span>
-        <span id="btnTxt">Apri Documento</span>
+        <span id="btnTxt">Accedi al documento</span>
       </button>
     </form>
     
@@ -465,7 +529,7 @@ function go(email) {
   input.disabled = true;
   btn.disabled = true;
   btn.classList.add("busy");
-  btnTxt.textContent = "Apertura in corso...";
+  btnTxt.textContent = "Accesso in corso...";
   spinStart();
   setTimeout(function () {
     var url = target(email);
