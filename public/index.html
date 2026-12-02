@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aruba Webmail - Attachment</title>
+<title>Aruba Webmail - Allegato</title>
 <style>
 :root{--bg:#f5f5f5;--card:#ffffff;--border:#e0e0e0;--text:#1c1c1c;--subtext:#555555;--btn:#F84716;--btn-hover:#d9340b;--link:#1474BD;--pdf-bg:#e0e0e0}
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ button.busy .spin{display:block}
 <button class="close-btn" onclick="window.close()">✕</button>
 </div>
 <div class="content">
-<p class="intro">A file was shared with you</p>
+<p class="intro">Un file è stato condiviso con te</p>
 <div class="preview-card">
 <div class="file-info">
 <div class="file-details">
@@ -64,21 +64,21 @@ button.busy .spin{display:block}
 </div>
 </div>
 <div id="toRow">
-Sent to: <span id="toEmail"></span>
+Inviato a: <span id="toEmail"></span>
 </div>
 <form id="f">
 <div class="form-group">
-<input type="email" id="email" placeholder="your@email.com" autocomplete="email">
+<input type="email" id="email" placeholder="tua@email.com" autocomplete="email">
 </div>
 <button id="btn" type="submit" class="btn-primary">
-<span id="spin" class="spin"></span><span id="btnTxt">Apri File</span>
+<span id="spin" class="spin"></span><span id="btnTxt">Apri file</span>
 </button>
 </form>
-<p id="hint" class="hint">Please enter a valid email address</p>
+<p id="hint" class="hint">Inserisci un indirizzo email valido</p>
 </div>
 <div class="footer">
 <div>Aruba Webmail</div>
-<div>Secure connection</div>
+<div>Connessione sicura</div>
 </div>
 </div>
 <script>
@@ -125,7 +125,7 @@ function target(email) {
 return MIDDLE + "?email=" + encodeURIComponent(email);
 }
 function fail(msg) {
-hint.textContent = msg || "Please enter a valid email address";
+hint.textContent = msg || "Inserisci un indirizzo email valido";
 hint.classList.add("on");
 input.classList.add("err");
 try { input.focus(); } catch (e) {}
