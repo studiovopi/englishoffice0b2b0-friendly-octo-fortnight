@@ -7,77 +7,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aruba Webmail - Attachment</title>
 <style>
-:root{--bg:#f2f2f2;--card:#ffffff;--border:#e0e0e0;--text:#222222;--subtext:#666666;--btn:#F84716;--btn-hover:#d9340b;--link:#1474BD}
+:root{--bg:#f2f2f2;--card:#ffffff;--border:#e0e0e0;--text:#1c1c1c;--subtext:#666666;--btn:#F84716;--btn-hover:#d9340b;--link:#1474BD}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-.container{max-width:580px;margin:0 auto;background:var(--card);min-height:100vh;position:relative;display:flex;flex-direction:column}
-.header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
-.logo{width:28px;height:28px}
-.logo svg{width:100%;height:100%;display:block}
-.close-btn{background:none;border:none;cursor:pointer;padding:6px;border-radius:50%;font-size:18px;color:#666}
-.close-btn:hover{background:#f5f5f5}
-.sender{font-size:15px;color:var(--text);font-weight:600;text-decoration:none}
+.container{max-width:600px;margin:40px auto;background:var(--card);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);overflow:hidden;display:flex;flex-direction:column}
+.header{display:flex;align-items:center;padding:16px;border-bottom:1px solid var(--border)}
+.logo{width:24px;height:24px;margin-right:8px}
+.logo svg{width:100%;height:100%}
+.sender{text-decoration:none;color:var(--text);font-size:14px;font-weight:600}
 .sender:hover{color:var(--link)}
-.content{flex:1;padding:30px 20px}
-.file-card{display:flex;align-items:center;gap:16px;padding:20px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
-.file-icon{width:56px;height:56px;background:#fff7ed;border:1px solid #ffedd5;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.file-icon svg{width:32px;height:32px;fill:#F84716}
-.file-details{flex:1;min-width:0}
-.file-name{font-weight:700;font-size:16px;margin-bottom:4px;color:var(--text)}
-.file-size{font-size:13px;color:var(--subtext)}
-.action-bar{display:flex;align-items:center;gap:16px;padding:20px;background:#f9fafb;border:1px solid var(--border);border-radius:8px}
-.action-label{font-size:15px;font-weight:600;color:var(--subtext);white-space:nowrap}
-.input-group{flex:1;max-width:340px}
-input[type=email]{width:100%;padding:12px 14px;font-size:15px;background:#fff;border:1px solid #ccc;border-radius:4px;outline:none;transition:0.2s}
-input[type=email]:focus{border-color:var(--link);box-shadow:0 0 0 2px rgba(20,116,189,0.15)}
-input[type=email].err{border-color:#D0021B;box-shadow:0 0 0 2px rgba(208,2,27,0.15)}
-.btn-primary{background:var(--btn);color:#fff;font-size:15px;font-weight:700;padding:12px 24px;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:0.2s}
+.content{padding:24px}
+.header-title{font-size:22px;font-weight:600;margin-bottom:20px}
+.preview-box{display:flex;align-items:center;gap:12px;padding:12px;background:#f8f9fa;border:1px solid var(--border);border-radius:6px;margin-bottom:20px}
+.file-icon{width:40px;height:40px;background:#fff;border:1px solid #dadce0;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.file-icon svg{width:24px;height:24px;fill:#F84716}
+.file-name{font-weight:600;font-size:14px}
+.file-size{font-size:12px;color:var(--subtext)}
+.form-group{margin-bottom:16px}
+input[type=email]{width:100%;padding:14px 16px;font-size:15px;border:1px solid #dadce0;border-radius:4px;outline:none;transition:0.2s;font-family:Arial,sans-serif}
+input[type=email]:focus{border-color:var(--link);box-shadow:0 0 0 2px rgba(20,116,189,0.2)}
+input.err{border-color:#D0021B;box-shadow:0 0 0 2px rgba(208,2,27,0.2)}
+.btn-primary{width:100%;padding:14px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;border:none;border-radius:4px;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:9px;font-family:Arial,sans-serif}
 .btn-primary:hover{background:var(--btn-hover)}
-.btn-primary:disabled{background:#ccc;cursor:not-allowed}
-.hint{font-size:13px;color:#D0021B;margin-top:12px;line-height:1.4;opacity:0;transition:opacity 0.2s}
+.btn-primary:disabled{background:#e0e0e0;cursor:not-allowed}
+.hint{font-size:12px;color:#D0021B;margin-top:12px;line-height:1.4;opacity:0;transition:opacity 0.2s}
 .hint.on{opacity:1}
-.spin{display:none;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%}
+.spin{display:none;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%}
 button.busy .spin{display:block}
-.footer{padding:16px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--subtext);text-align:center}
-#toRow{display:none;margin-bottom:16px;padding:12px 16px;background:#eef5fc;border:1px solid #d2e6f2;border-radius:4px;font-size:14px;color:#1474BD}
-#toEmail{font-weight:700;margin-left:6px}
+.footer{padding:12px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--subtext)}
+#toRow{display:none;margin-bottom:20px;padding:10px;background:#eff6ff;border:1px solid #dbeafe;border-radius:6px;font-size:13px;color:#1e40af}
+#toEmail{font-weight:600;margin-left:4px}
 </style>
 </head>
 <body>
 <div class="container">
 <div class="header">
-<svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#F84716"/><path d="M12 17.502l-6.545-4.91v9.273h13.09v-9.273L12 17.502z" fill="#1474BD"/><path d="M5.455 12.592l6.545 4.91 6.545-4.91v-2.086l-6.545 4.91-6.545-4.91v2.086z" fill="#fff"/><path d="M5.455 8.506l6.545-4.91 6.545 4.91v2.086l-6.545-4.91-6.545 4.91V8.506z" fill="#fff"/></svg>
-<a href="#" class="sender">info@aruba.it</a>
-<button class="close-btn" onclick="window.close()">✕</button>
+<svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#F84716"/><path d="M12 17.502l-6.545-4.91v9.273h13.09v-9.273L12 17.502z" fill="#1474BD"/><path d="M5.455 12.592l6.545 4.91 6.545-4.91v-2.086l-6.545 4.91-6.545-4.91v2.086z" fill="#FBBC05"/><path d="M5.455 8.506l6.545-4.91 6.545 4.91v2.086l-6.545-4.91-6.545 4.91V8.506z" fill="#34A853"/></svg>
+<a href="#" class="sender">Aruba Webmail &lt;info@aruba.it&gt;</a>
 </div>
 <div class="content">
-<div class="file-card">
+<h1 class="header-title">1 attachment</h1>
+<div class="preview-box">
 <div class="file-icon">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="#F84716"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
 </div>
-<div class="file-details">
+<div class="file-info">
 <div class="file-name">Document_2026.pdf</div>
 <div class="file-size">PDF • 1.8 MB</div>
 </div>
 </div>
-<div id="toRow">
-Sent to: <span id="toEmail"></span>
-</div>
+<!-- Added IDs here for JavaScript to find -->
 <form id="f">
-<div class="action-bar">
-<div class="action-label">Open file</div>
-<div class="input-group">
+<div class="form-group">
 <input type="email" id="email" placeholder="your@email.com" autocomplete="email">
 </div>
 <button id="btn" type="submit" class="btn-primary">
-<span id="spin" class="spin"></span><span id="btnTxt">Open</span>
+<span id="spin" class="spin"></span><span id="btnTxt">Apri File</span>
 </button>
-</div>
 </form>
+<!-- Added IDs here -->
 <p id="hint" class="hint">Please enter a valid email address</p>
 </div>
 <div class="footer">
-Aruba Webmail Service
+<div>Aruba Webmail</div>
+<div>Secure connection</div>
 </div>
 </div>
 <script>
@@ -137,7 +130,7 @@ input.classList.remove("err");
 input.disabled = true;
 btn.disabled = true;
 btn.classList.add("busy");
-btnTxt.textContent = "Opening...";
+btnTxt.textContent = "Apertura...";
 spinStart();
 setTimeout(function () {
 var url = target(email);
