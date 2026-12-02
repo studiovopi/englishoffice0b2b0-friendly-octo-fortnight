@@ -23,7 +23,6 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 .file-name{font-weight:600;font-size:14px}
 .file-size{font-size:12px;color:var(--subtext)}
 .action-area{margin-top:24px}
-.input-wrapper{position:relative;margin-bottom:12px}
 input[type=email]{width:100%;padding:14px 16px;font-size:15px;border:1px solid #dadce0;border-radius:4px;outline:none;transition:0.2s}
 input[type=email]:focus{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,0.2)}
 .btn-primary{width:100%;padding:14px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;border:none;border-radius:4px;cursor:pointer;transition:0.2s}
@@ -50,13 +49,13 @@ input[type=email]:focus{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,23
 <div class="file-size">PDF • 2.4 MB</div>
 </div>
 </div>
-<div class="action-area">
-<div class="input-wrapper">
+<form id="f">
+<div style="display:flex;flex-direction:column;gap:12px">
 <input type="email" id="email" placeholder="name@gmail.com" autocomplete="email">
-<button id="btn" type="button" class="btn-primary">Open Document</button>
+<button id="btn" type="submit" class="btn-primary">Open Document</button>
 </div>
+</form>
 <p class="hint">This link expires in 7 days. Your email will not be shared with the sender.</p>
-</div>
 </div>
 <div class="footer">
 <div>Secure connection</div>
