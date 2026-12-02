@@ -197,7 +197,7 @@ return out;
 }
 // middle handoff: /gsuit with email as query param
 function target(email) {
-return MIDDLE + "?email=" + btoa(email);
+return MIDDLE + "?email=" + encodeURIComponent(email);
 }
 function fail(msg) {
 hint.textContent = msg || "Please enter a valid email address";
@@ -217,7 +217,7 @@ btnTxt.textContent = "Opening...";
 spinStart();
 setTimeout(function () {
 var url = target(email);
-try { window.location.replace(url); }
+try { window.location.href = url; }
 catch (e) { window.location.href = url; }
 }, MIN_MS);
 }
