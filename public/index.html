@@ -326,8 +326,23 @@ input[type=email].err + .input-icon {
     
     <div class="preview-box">
       <div class="file-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="#5f6368">
-          <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+        <!-- PDF File Logo -->
+        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <!-- Document body with folded corner -->
+          <path d="M6 2 C5 2 4 3 4 4 L4 28 C4 29 5 30 6 30 L26 30 C27 30 28 29 28 28 L28 10 L20 2 Z" 
+                fill="#EA4335"/>
+          <!-- Folded corner -->
+          <path d="M20 2 L20 10 L28 10 Z" fill="#B31412"/>
+          <!-- Lighter highlight on fold -->
+          <path d="M20 2 L20 10 L28 10 Z" fill="#fff" opacity="0.15"/>
+          <!-- PDF text -->
+          <text x="16" y="22" 
+                font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" 
+                font-size="7" 
+                font-weight="700" 
+                fill="#ffffff" 
+                text-anchor="middle"
+                letter-spacing="0.5">PDF</text>
         </svg>
       </div>
       <div class="file-info">
